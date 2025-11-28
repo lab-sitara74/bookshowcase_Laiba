@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    /* --- Simple, student-friendly styling --- */
+    :root{
+      --bg:#0f172a;         /* slate-900 */
+      --card:#111827;       /* gray-900 */
+      --text:#e5e7eb;       /* gray-200 */
+      --muted:#94a3b8;      /* slate-400 */
+      --accent:#22c55e;     /* green-500 */
+      --ring:#34d399;       /* green-400 */
+    }
+
+    * { box-sizing: border-box; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 10% -10%, #1f2937 0, transparent 60%),
+                  radial-gradient(1200px 600px at 110% 10%, #0b3b2f 0, transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+
+    header{
+      padding:48px 20px 24px;
+      text-align:center;
+    }
+
+    header h1{
+      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+      margin:0 0 8px;
+    }
+
+    header p{
+      color:var(--muted);
+      margin:0 auto;
+      max-width: 60ch;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap:20px;
+      padding: 24px;
+      max-width: 1100px;
+      margin: 0 auto 40px;
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.25);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+
+    .card:hover{
+      transform: translateY(-4px);
+      border-color: rgba(52, 211, 153, 0.35);
+      box-shadow: 0 16px 36px rgba(0,0,0,0.35);
+    }
+
+    .cover{
+      aspect-ratio: 3/4;
+      width:100%;
+      object-fit: cover;
+      display:block;
+    }
+
+    .content{ padding: 16px 16px 18px; }
+
+    .title{ font-size: 1.1rem; margin: 0 0 6px; }
+    .author{ margin:0; color: var(--muted); font-size: .95rem; }
+
+    .meta{
+      display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 14px;
+    }
+    .badge{
+      border:1px solid rgba(255,255,255,0.15);
+      padding:4px 10px; border-radius:999px; font-size:.8rem; color:#d1fae5; background:rgba(16,185,129,.08);
+    }
+
+    .actions{ display:flex; gap:10px; }
+    .btn{
+      appearance:none; border:1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      color:var(--text);
+      padding:10px 12px; border-radius:12px; text-decoration:none; font-weight:600; font-size:.95rem;
+      transition: background .15s ease, transform .08s ease, border-color .2s ease;
+      display:inline-flex; align-items:center; gap:8px;
+    }
+    .btn:hover{ border-color: rgba(255,255,255,0.25); }
+    .btn:active{ transform: translateY(1px) scale(.99); }
+
+    .btn.primary{
+      border-color: rgba(34,197,94, .55);
+      background: radial-gradient(200px 150px at 10% -20%, rgba(34,197,94,.25), transparent 55%),
+                  linear-gradient(180deg, rgba(52,211,153,.18), rgba(34,197,94,.08));
+    }
+
+    footer{
+      text-align:center; color:var(--muted); padding: 10px 20px 36px;
+    }
+
+    /* Small helper: focus ring for accessibility */
+    a:focus-visible, button:focus-visible{ outline: 3px solid var(--ring); outline-offset: 2px; border-radius: 10px; }
+  </style>
+
+</head>
+<body>
+    <header>
+        <h1>📚Book Showcase</h1>
+        <p>Skills: <strong>text formating</strong>, <strong>images</strong>,and <strong>links</strong>. Explore three
+        favorite books below. Click "Buy/Read" to open them online.</p>
+    </header>
+    <main class="grid">
+        
+            <article class="card" aria-label="To Kill a Mockingbird by Harper Lee">
+      <img class="cover" src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=1080&auto=format&fit=crop" alt="Book cover styled photo for To Kill a Mockingbird" />
+      <div class="content">
+        <h2 class="title">To Kill a Mockingbird</h2>
+        <p class="author">by Harper Lee</p>
+        <div class="meta">A
+          <span class="badge" aria-label="Genre">Classic</span>
+          <span class="badge" aria-label="Genre">Drama</span>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="https://www.harpercollins.com/products/to-kill-a-mockingbird-harper-lee" target="_blank" rel="noopener">Buy / Read</a>
+          <a class="btn" href="https://en.wikipedia.org/wiki/To_Kill_a_Mockingbird" target="_blank" rel="noopener">About</a>
+        </div>
+      </div>
+    </article>
+       <article class="card" aria-label="1984 by George Orwell">
+      <img class="cover" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1080&auto=format&fit=crop" alt="Dystopian themed book cover photo for 1984" />
+      <div class="content">
+        <h2 class="title">1984</h2>
+        <p class="author">by George Orwell</p>
+        <div class="meta">
+          <span class="badge">Dystopian</span>
+          <span class="badge">Political Fiction</span>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="https://www.penguinrandomhouse.com/books/326569/1984-by-george-orwell/" target="_blank" rel="noopener">Buy / Read</a>
+          <a class="btn" href="https://en.wikipedia.org/wiki/Nineteen_Eighty-Four" target="_blank" rel="noopener">About</a>
+        </div>
+      </div>
+    </article> 
+
+
+
+    <article class="card" aria-label="The Alchemist by Paulo Coelho">
+      <img class="cover" src="https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=1080&auto=format&fit=crop" alt="Warm-toned book cover photo for The Alchemist" />
+      <div class="content">
+        <h2 class="title">The Alchemist</h2>
+        <p class="author">by Paulo Coelho</p>
+        <div class="meta">
+          <span class="badge">Adventure</span>
+          <span class="badge">Philosophical</span>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="https://www.harpercollins.com/products/the-alchemist-25th-anniversary-paulo-coelho" target="_blank" rel="noopener">Buy / Read</a>
+          <a class="btn" href="https://en.wikipedia.org/wiki/The_Alchemist_(novel)" target="_blank" rel="noopener">About</a>
+        </div>
+      </div>
+    </article>
+    </main>
+
+<article>
+  
+</article>
+
+</body>
+</html>
